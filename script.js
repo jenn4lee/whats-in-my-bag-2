@@ -5,11 +5,11 @@ const sparkle = new Audio('sparkle.wav');
 const spill = new Audio('spill.mp3');
 function play(sound) {
   sound.currentTime = 0;
-  sound.play().catch(() => {});
+  sound.play().catch(() => {});   // browsers block sound before the first click; that's fine, just stay silent
 }
 
 const frames = document.querySelectorAll('.frame');
-const walk = new Audio('walk.wav');    
+const walk = new Audio('walk.wav');     
 const crash = new Audio('crash.wav');   
 
 
@@ -30,14 +30,14 @@ async function runIntro() {
   play(walk);                               
 
   await sleep(1000);
-  frames[1].classList.add('on');            
+  frames[1].classList.add('on');           
   await sleep(900);
-  frames[2].classList.add('on');            
+  frames[2].classList.add('on');           
   walk.pause();
   play(crash);
   $('stage').classList.add('shake');
   await sleep(1300);
-  $('help').classList.add('show');          
+  $('help').classList.add('show');         
 }
 
 $('help').addEventListener('click', () => {
@@ -50,7 +50,6 @@ $('help').addEventListener('click', () => {
   });
 });
 
-// ---------- scene 2: build the pile from items.js ----------
 ITEMS.forEach((item, i) => {
   const btn = document.createElement('button');
   btn.className = 'item';
@@ -59,13 +58,13 @@ ITEMS.forEach((item, i) => {
   btn.style.setProperty('--y', item.y);
   btn.style.setProperty('--w', item.w);
   btn.style.setProperty('--rot', item.rot + 'deg');
-  btn.style.setProperty('--i', i);         
+  btn.style.setProperty('--i', i);          
   btn.innerHTML = `<img src="${item.img}" alt="">`;
   btn.addEventListener('click', () => openItem(item, btn));
   $('area').appendChild(btn);
 });
 
-const TYPE_SPEED = 10;   
+const TYPE_SPEED = 5;   
 let currentRun = 0;      
 const seen = new Set();
 
@@ -101,7 +100,6 @@ async function openItem(item, btn) {
   seen.add(item.id);
   $('count').textContent = `${seen.size} / ${ITEMS.length} found`;
 
-  // type the name, then each line: bold label first, then the text
   if (!(await type($('name'), item.name, $('name'), run))) return;
   for (const [label, text] of item.info) {
     const p = document.createElement('p');

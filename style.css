@@ -52,7 +52,7 @@ html, body { margin: 0; height: 100%; background: #111; font-family: var(--font)
 /* ---------- scene 2 ---------- */
 #bag {
   display: flex;
-  background: radial-gradient(ellipse at 40% 45%, transparent 45%, rgba(0,0,0,.28)), url('img/floor.jpg') center / cover;
+  background: radial-gradient(ellipse at 40% 45%, transparent 45%, rgba(0,0,0,.28)), url('floor.jpg') center / cover;
 }
 
 /* all item positions are percentages of this box, so the pile keeps its shape */

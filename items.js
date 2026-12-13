@@ -3,7 +3,7 @@ const ITEMS = [
   {
     "id": "dryshampoo",
     "name": "TRAVEL SIZE DRY SHAMPOO",
-    "img": "img/dryshampoo_img.png",
+    "img": "dryshampoo_img.png",
     "x": 12,
     "y": 60,
     "w": 5,
@@ -38,7 +38,7 @@ const ITEMS = [
   {
     "id": "toys",
     "name": "TOKI UNICORN DUO SET TOYS",
-    "img": "img/toys_img.png",
+    "img": "toys_img.png",
     "x": 29,
     "y": 60,
     "w": 15,
@@ -73,7 +73,7 @@ const ITEMS = [
   {
     "id": "lipbalm",
     "name": "LIP BALM",
-    "img": "img/lipbalm_img.png",
+    "img": "lipbalm_img.png",
     "x": 47,
     "y": 58,
     "w": 10,
@@ -108,7 +108,7 @@ const ITEMS = [
   {
     "id": "bandaid",
     "name": "BAND-AIDS",
-    "img": "img/bandaid_img.png",
+    "img": "bandaid_img.png",
     "x": 64,
     "y": 61,
     "w": 10,
@@ -143,7 +143,7 @@ const ITEMS = [
   {
     "id": "lipliner",
     "name": "LIP LINER",
-    "img": "img/lipliner_img.png",
+    "img": "lipliner_img.png",
     "x": 78,
     "y": 57,
     "w": 3.4,
@@ -178,7 +178,7 @@ const ITEMS = [
   {
     "id": "passport",
     "name": "PASSPORT",
-    "img": "img/passport_img.png",
+    "img": "passport_img.png",
     "x": 11,
     "y": 77,
     "w": 9,
@@ -213,7 +213,7 @@ const ITEMS = [
   {
     "id": "earphones",
     "name": "EARPHONES",
-    "img": "img/earphones_img.png",
+    "img": "earphones_img.png",
     "x": 28,
     "y": 77,
     "w": 13,
@@ -248,7 +248,7 @@ const ITEMS = [
   {
     "id": "knife",
     "name": "POCKET KNIFE",
-    "img": "img/knife_img.png",
+    "img": "knife_img.png",
     "x": 50,
     "y": 76,
     "w": 18,
@@ -283,7 +283,7 @@ const ITEMS = [
   {
     "id": "glasses",
     "name": "SUNGLASSES",
-    "img": "img/glasses_img.png",
+    "img": "glasses_img.png",
     "x": 74,
     "y": 76,
     "w": 16,
@@ -318,7 +318,7 @@ const ITEMS = [
   {
     "id": "wallet",
     "name": "WALLET",
-    "img": "img/wallet_img.png",
+    "img": "wallet_img.png",
     "x": 17,
     "y": 91,
     "w": 14,
@@ -353,7 +353,7 @@ const ITEMS = [
   {
     "id": "hairclip",
     "name": "HAIR CLIP",
-    "img": "img/hairclip_img.png",
+    "img": "hairclip_img.png",
     "x": 39,
     "y": 91,
     "w": 11,
@@ -388,7 +388,7 @@ const ITEMS = [
   {
     "id": "gum",
     "name": "GUM",
-    "img": "img/gum_img.png",
+    "img": "gum_img.png",
     "x": 60,
     "y": 91,
     "w": 11,
