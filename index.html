@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's in my bag?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="intro" class="scene">
+    <div class="stage" id="stage">
+      <!-- the frames stack on top of each other; JS fades them in one by one -->
+      <img class="frame on" src="img/frame-1.jpg" alt="A woman in a striped top walks down a street carrying an orange Goyard tote.">
+      <img class="frame" src="img/frame-2.jpg" alt="She keeps walking.">
+      <img class="frame" src="img/frame-3.jpg" alt="She has tripped and is on the ground, her bag beside her.">
+      <button id="play" aria-label="Play"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="22,8 94,50 22,92" fill="#fff"/></svg></button>
+      <button id="help" aria-label="Go help her"><span>go help her!</span></button>
+    </div>
+  </main>
+
+  <main id="bag" class="scene hidden">
+    <p id="count">0 / 12 found</p>
+    <div class="bag-area" id="area">
+      <img class="bag-img" src="img/goyard_img.png" alt="">
+    </div>
+
+    <aside id="panel">
+      <h1>Oh no! Jenna's bag spilled!</h1>
+      <p id="hint">Lowkey let's snoop... (TIP: click on each item for more info!)</p>
+
+      <section id="card" class="card">
+        <div class="card-head">
+          <img id="spot" alt="">
+          <h2 id="name"></h2>
+        </div>
+        <div id="lines"></div>
+      </section>
+
+      <a class="replay" href="index.html">replay from the start</a>
+    </aside>
+  </main>
+
+  <script src="items.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
