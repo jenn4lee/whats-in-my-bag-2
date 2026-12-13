@@ -1,30 +1,25 @@
-/* ---------- tokens: one place to change the whole look ---------- */
 :root {
   --font: 'Courier New', Courier, monospace;
   --ink: #1b1b1b;
   --paper: #efefec;
-  --bag-orange: #e5501b;  /* the Goyard orange */
-  --type-speed: 1;        /* (the typing speed itself lives in script.js) */
+  --bag-orange: #e5501b; 
+  --type-speed: 1;      
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #111; font-family: var(--font); color: var(--ink); }
 
-/* ---------- scenes: two full-screen layers, one visible at a time ---------- */
 .scene { position: fixed; inset: 0; transition: opacity .6s; }
 .scene.hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s, visibility 0s .6s; }
 
-/* ---------- scene 1 ---------- */
 #intro { display: grid; place-items: center; }
 
-/* a 16:9 box that always fits the window, so the hotspot stays on top of her */
 .stage { position: absolute; inset: 0; overflow: hidden; }
 .stage.shake { animation: shake .5s; }
 
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 15% 85%; opacity: 0; transition: opacity .6s; }
 .frame.on { opacity: 1; }
 
-/* invisible button over her body; JS (placeHotspot) sizes it to sit on top of her */
 #help { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s; }
 #help.show { opacity: 1; pointer-events: auto; }
 #help:focus-visible { outline: 2px dashed #fff; }
@@ -35,7 +30,6 @@ html, body { margin: 0; height: 100%; background: #111; font-family: var(--font)
   text-shadow: 0 2px 12px rgba(0,0,0,.75), 0 0 3px rgba(0,0,0,.9);
   animation: bob 1.4s ease-in-out infinite;
 }
-/* the white play triangle in the middle of the first photo */
 #play {
   position: absolute; left: 50%; top: 50%; width: clamp(56px, 7vw, 110px); aspect-ratio: 1;
   transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer;
@@ -49,13 +43,11 @@ html, body { margin: 0; height: 100%; background: #111; font-family: var(--font)
 
 #help:hover span { text-decoration: underline; }
 
-/* ---------- scene 2 ---------- */
 #bag {
   display: flex;
   background: radial-gradient(ellipse at 40% 45%, transparent 45%, rgba(0,0,0,.28)), url('floor.jpg') center / cover;
 }
 
-/* all item positions are percentages of this box, so the pile keeps its shape */
 .bag-area { position: relative; flex: none; align-self: center; width: min(62vw, calc(100vh * 1.25)); aspect-ratio: 5 / 4; }
 
 .bag-img {
@@ -78,12 +70,10 @@ html, body { margin: 0; height: 100%; background: #111; font-family: var(--font)
 .item.seen img { animation: aura 1.6s ease-in-out infinite; }   /* once clicked, the aura stays */
 .item.spill { animation: spill .8s cubic-bezier(.2, .9, .3, 1.15) backwards; animation-delay: calc(var(--i) * 90ms + 500ms); }
 
-/* ---------- the typed-out side panel ---------- */
 #panel { flex: 1; min-width: 0; height: 100%; overflow-y: auto; padding: 4vh 2.6vw; background: var(--paper); border-left: 3px solid var(--ink); }
 #panel h1 { margin: 0 0 .5em; font-size: clamp(18px, 2vw, 30px); font-weight: 400; line-height: 1.25; }
 #hint { margin: 0 0 .8em; font-size: clamp(13px, 1.1vw, 17px); line-height: 1.7; }
 
-/* the counter sits on the floor, top-left, in white */
 #count { position: absolute; left: 2vw; top: 2.5vh; margin: 0; z-index: 6; color: #fff; font-size: clamp(14px, 1.3vw, 20px); text-shadow: 0 2px 8px rgba(0,0,0,.8), 0 0 2px rgba(0,0,0,.9); }
 
 .card { display: none; }
@@ -95,12 +85,10 @@ html, body { margin: 0; height: 100%; background: #111; font-family: var(--font)
 #lines p { margin: 0 0 .85em; font-size: clamp(13px, 1.15vw, 18px); line-height: 1.75; }
 #lines b { font-weight: 900; }
 
-/* the blinking cursor sits at the end of whatever is being typed */
 .typing::after { content: '\258C'; margin-left: 2px; animation: blink 1s steps(1) infinite; }
 
 .replay { display: inline-block; margin-top: 1.5em; font-size: 14px; color: var(--ink); }
 
-/* ---------- motion ---------- */
 @keyframes shake  { 0%,100% { transform: translate(0) } 20% { transform: translate(-10px, 4px) } 40% { transform: translate(8px, -3px) } 60% { transform: translate(-6px, 2px) } 80% { transform: translate(4px, 0) } }
 @keyframes beat { 0%, 100% { transform: translate(-50%, -50%) scale(1) } 50% { transform: translate(-50%, -50%) scale(1.08) } }
 @keyframes bob { 0%, 100% { transform: translateX(-50%) } 50% { transform: translateX(-50%) translateY(-8px) } }
@@ -120,7 +108,6 @@ html, body { margin: 0; height: 100%; background: #111; font-family: var(--font)
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-/* ---------- narrow / portrait screens: panel drops below the pile ---------- */
 @media (max-aspect-ratio: 1 / 1) {
   #bag { flex-direction: column; overflow-y: auto; }
   .bag-area { width: 100vw; align-self: auto; }

@@ -1,4 +1,3 @@
-// Every object in the bag: where it sits (x, y, w, rot) and what it says (info).
 const ITEMS = [
   {
     "id": "dryshampoo",

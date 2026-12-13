@@ -5,7 +5,7 @@ const sparkle = new Audio('sparkle.wav');
 const spill = new Audio('spill.mp3');
 function play(sound) {
   sound.currentTime = 0;
-  sound.play().catch(() => {});   // browsers block sound before the first click; that's fine, just stay silent
+  sound.play().catch(() => {}); 
 }
 
 const frames = document.querySelectorAll('.frame');
